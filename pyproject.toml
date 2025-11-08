@@ -1,0 +1,47 @@
+[tool.pytest.ini_options]
+[project]
+name = "nttm_pytorch"
+version = "0.1.0"
+addopts = [
+  "--color=yes",
+  "--durations=0",
+  "--strict-markers",
+  "--doctest-modules",
+]
+filterwarnings = [
+  "ignore::DeprecationWarning",
+  "ignore::UserWarning",
+]
+log_cli = "True"
+markers = [
+  "slow: slow tests",
+]
+minversion = "6.0"
+testpaths = "tests/"
+dependencies = [
+    "hydra-colorlog==1.2.0",
+    "hydra-core==1.3.2",
+    "hydra-optuna-sweeper==1.2.0",
+    "jupyter>=1.1.1",
+    "lightning>=2.0.0",
+    "matplotlib>=3.10.7",
+    "pinnstorch>=0.1.2",
+    "pre-commit>=4.3.0",
+    "pydoe>=0.3.8",
+    "pytest>=9.0.0",
+    "requests>=2.32.5",
+    "rich>=14.2.0",
+    "rootutils>=1.0.7",
+    "scipy>=1.16.3",
+    "torch>=2.0.0",
+    "torchmetrics>=0.11.4",
+    "torchvision>=0.15.0",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: nocover",
+    "raise NotImplementedError",
+    "raise NotImplementedError()",
+    "if __name__ == .__main__.:",
+]
